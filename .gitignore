@@ -1,0 +1,27 @@
+# Jogos, BIOS e saves: nunca versionar
+roms/
+bios/
+saves/
+states/
+
+# Mídia de terceiros gerada pelo Skraper
+assets/games/*/snaps/*
+assets/games/*/boxart/*
+!assets/games/*/*/.gitkeep
+
+# Segredos e configuração local
+.env
+wpa_supplicant.conf
+*.pem
+*.key
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
+
+# Backups do Blender
+*.blend[0-9]*

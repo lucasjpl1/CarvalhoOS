@@ -1,0 +1,7 @@
+# LF sempre: scripts e configs com CRLF quebram no Raspberry Pi
+* text=auto eol=lf
+*.png binary
+*.mp4 binary
+*.blend binary
+*.ttf binary
+*.otf binary
