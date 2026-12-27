@@ -14,3 +14,6 @@ Console retrô da sala de espera da Barbearia Carvalho, rodando em Raspberry Pi 
 ```bash
 bash tests/test-boot.sh
 ```
+
+## Licença
+A [Apache-2.0](LICENSE) cobre o código e não concede direitos sobre o nome nem o logo da Barbearia Carvalho.
