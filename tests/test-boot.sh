@@ -23,6 +23,13 @@ cat >"$TUDO/bin/mv" <<FALSO
 [[ -z "\$FALHA_MV" || "\${!#}" != "\$FALHA_MV" ]] || exit 1
 $(type -P mv) "\$@" && [[ -z "\$PARA_DEPOIS" || "\${!#}" != "\$PARA_DEPOIS" ]]
 FALSO
+# g++ falso: "compila" copiando os argumentos; falha com $FALHA_GCC
+cat >"$TUDO/bin/g++" <<'FALSO'
+#!/bin/sh
+[ -z "$FALHA_GCC" ] || exit 1
+for saida; do :; done
+{ echo '#!/bin/sh'; echo "# arcade: $*" | sed 's| -o .*||'; } >"$saida"
+FALSO
 chmod +x "$TUDO/bin/"*
 PATH="$TUDO/bin:$PATH"
 
@@ -56,6 +63,8 @@ preparar() { # $1 = pasta de boot
     HOOK="$R/etc/profile.d/04-carvalho-splash.sh"
     GETTY="$R/etc/systemd/system/getty@tty1.service.d/carvalho.conf"
     VIDEO="$R/home/pi/RetroPie/splashscreens/carvalho-boot.mp4"
+    PROGRAMAS="$R/usr/local/lib/carvalhoos"
+    UNIDADE="$R/etc/systemd/system/asplashscreen.service.d/carvalho.conf"
     HUSH="$R/home/pi/.hushlogin"
     MENU="$R/opt/retropie/configs/all/autostart.sh"
     MODULO="$R/opt/retropie/supplementary/splashscreen/asplashscreen.sh"
@@ -92,6 +101,10 @@ ciclo() { # instala, repete e desfaz; $1 = pasta de boot
     ok "$p: lista so com o nosso video" igual "$(cat "$LISTA")" /home/pi/RetroPie/splashscreens/carvalho-boot.mp4
     ok "$p: video copiado" cmp "$REPO/assets/brand/boot-splash.mp4" "$VIDEO"
     ok "$p: hook identico" cmp "$REPO/system/boot/04-carvalho-splash.sh" "$HOOK"
+    ok "$p: arcade compilado" grep -q '^# arcade: .*arcade\.cpp -ldrm$' "$PROGRAMAS/arcade"
+    ok "$p: arcade executavel" test -x "$PROGRAMAS/arcade"
+    ok "$p: abertura identica" cmp "$REPO/system/boot/abertura.sh" "$PROGRAMAS/abertura.sh"
+    ok "$p: unidade chama a abertura" cmp "$UNIDADE" <(printf '%s\n' '[Service]' 'ExecStart=' 'ExecStart=/usr/local/lib/carvalhoos/abertura.sh')
     ok "$p: login automatico" cmp "$GETTY" <(printf '%s\n' '[Service]' 'ExecStart=' \
         'ExecStart=-/sbin/agetty --skip-login --nonewline --noissue --autologin pi --noclear %I $TERM')
     ok "$p: hushlogin criado" test -f "$HUSH"
@@ -117,7 +130,7 @@ ciclo() { # instala, repete e desfaz; $1 = pasta de boot
     for f in "$LISTA" "$CFG" "$MENU"; do
         ok "$p: ${f##*/} restaurado" cmp "$f" "$T/orig${f#"$R"}"
     done
-    for f in "$HOOK" "$GETTY" "$VIDEO" "$HUSH" "$E"; do
+    for f in "$HOOK" "$GETTY" "$VIDEO" "$HUSH" "$E" "$PROGRAMAS" "${UNIDADE%/*}"; do
         ok "$p: ${f##*/} removido" test ! -e "$f"
     done
     ok "$p: mesmos arquivos de antes" igual "$(arquivos)" "$(cd "$T/orig" && find . -type f | sort)"
@@ -484,7 +497,7 @@ grupo_registro_perdido() {
     ok "resto de registro: instala" rodar
     rm "${E:?}/usuario"
     echo "$base console=tty2" >"$CMD"; cp "$O/config.txt" "$CFG"; echo /antigo.png >"$LISTA"
-    rm "${HOOK:?}" "${GETTY:?}"; cp "$T/orig/${MENU#"$R/"}" "$MENU"
+    rm "${HOOK:?}" "${GETTY:?}" "${UNIDADE:?}"; cp "$T/orig/${MENU#"$R/"}" "$MENU"
     ok "resto de registro: instala depois de recuperar a mao" rodar
     ok "resto de registro: desfaz" rodar --desfazer
     ok "resto de registro: so o console atual volta" igual "$(cat "$CMD")" "$base console=tty2"
@@ -1007,8 +1020,9 @@ grupo_temporarios() {
     # Se o nome sorteado já existir, o arquivo do usuário não é sobrescrito
     preparar; vizinhos; antes="$(soma_vizinhos)"
     mkdir "$T/bin"
-    printf '#!/bin/sh\necho "%s"\n' "$CFG.carvalhoos.12345678" >"$T/bin/mktemp"; chmod +x "$T/bin/mktemp"
+    printf '#!/bin/sh\n[ "$1" = -u ] || exec "%s" "$@"\necho "%s"\n' "$(type -P mktemp)" "$CFG.carvalhoos.12345678" >"$T/bin/mktemp"; chmod +x "$T/bin/mktemp"
     PATH="$T/bin:$PATH" ok "nome ja existente: recusa gravar" nao rodar
+    ok "nome ja existente: parou ao gravar" diz 'não foi possível criar'
     ok "nome ja existente: vizinhos intactos" igual "$(soma_vizinhos)" "$antes"
     ok "nome ja existente: desfaz" rodar --desfazer
     ok "nome ja existente: vizinhos intactos depois de desfazer" igual "$(soma_vizinhos)" "$antes"
@@ -1129,6 +1143,95 @@ grupo_falhas() {
     preparar; echo arquivo >"$E"; antes="$(soma)"
     ok "estado bloqueado: instalacao falha" nao rodar
     ok "estado bloqueado: nada muda" igual "$(soma)" "$antes"
+}
+
+# Trocar entre arcade e vídeo, e falta de compilador
+grupo_arcade() {
+    local antes
+    preparar; export FALHA_GCC=1; recusa "sem compilador"
+    ok "sem compilador: diz o que instalar" diz 'apt install -y g++ libdrm-dev'
+    copiar
+    ok "video sem compilador: instala" rodar --video
+    ok "video: lista com o video" grep -q carvalho-boot.mp4 "$LISTA"
+    ok "video: sem unidade do arcade" test ! -e "${UNIDADE%/*}"
+    ok "video: sem programas do arcade" test ! -e "$PROGRAMAS"
+    ok "sem compilador: desfaz mesmo assim" rodar --desfazer
+    ok "video: mesmos arquivos de antes" igual "$(arquivos)" "$(cd "$T/orig" && find . -type f | sort)"
+    unset FALHA_GCC
+
+    preparar; copiar
+    ok "troca: instala com video" rodar --video; antes="$(soma)"
+    ok "troca: passa para o arcade" rodar
+    ok "troca: arcade ativo" test -s "$UNIDADE"
+    ok "troca: volta para o video" rodar --video
+    ok "troca: igual a so ter instalado o video" igual "$(soma)" "$antes"
+    ok "troca: arcade de novo" rodar
+    echo meu >"$PROGRAMAS/do-usuario"; echo '[Unit]' >"${UNIDADE%/*}/do-usuario.conf"
+    export FALHA_GCC=1; antes="$(soma)"
+    ok "reinstala sem compilador: recusa" nao rodar
+    ok "reinstala sem compilador: nada muda" igual "$(soma)" "$antes"
+    unset FALHA_GCC
+    ok "arquivos do usuario: desfaz" rodar --desfazer
+    ok "arquivos do usuario: ficam" test -e "$PROGRAMAS/do-usuario" -a -e "${UNIDADE%/*}/do-usuario.conf"
+    ok "arquivos do usuario: os nossos saem" test ! -e "$UNIDADE" -a ! -e "$PROGRAMAS/arcade" -a ! -e "$PROGRAMAS/abertura.sh"
+    ok "troca: cmdline volta byte a byte" cmp "$CMD" "$O/cmdline.txt"
+
+    preparar; mkdir -p "${UNIDADE%/*}"; echo '[Service]' >"$UNIDADE"
+    recusa "so a unidade do arcade, sem registro"
+    recusa "so a unidade do arcade, sem registro: desfazer" --desfazer
+}
+
+# A cópia testada só troca os caminhos fixos. O RetroPie falso anota que foi chamado e "toca" um vídeo
+abrir() { # espera o que foi chamado, até 5 s
+    : >"$T/chamadas"; rm -f "$T/pid"
+    CHAMADAS="$T/chamadas" sh "$T/abertura.sh"
+    for _ in $(seq 50); do ! grep -q "$1" "$T/chamadas" || break; sleep 0.1; done
+    xargs <"$T/chamadas"
+}
+acabou() { for _ in $(seq 60); do kill -0 "$1" 2>/dev/null || return 0; sleep 0.1; done; return 1; }
+grupo_abertura() {
+    local p v
+    sed "s|^ARCADE=.*|ARCADE=$T/arcade|; s|^RETROPIE=.*|RETROPIE=$T/retropie|; s|^CONFIG=.*|CONFIG=$T/cfg|; s|^LISTA=.*|LISTA=$T/lista|; s|^PID=[^ ]*|PID=$T/pid|; s|\"\$0\" --tocar|sh \"\$0\" --tocar|" \
+        "$REPO/system/boot/abertura.sh" >"$T/abertura.sh"
+    ok "abertura: usa o pid do RetroPie" grep -q '^PID=/dev/shm/rp-splashscreen.pid' "$REPO/system/boot/abertura.sh"
+    printf '#!/bin/sh\necho retropie >>"$CHAMADAS"\nsleep 2 >/dev/null 2>&1 &\necho $! >"%s"\n' "$T/pid" >"$T/retropie"
+    printf '#!/bin/sh\necho arcade >>"$CHAMADAS"\nexit 0\n' >"$T/arcade"; chmod +x "$T/retropie" "$T/arcade"
+    echo /home/pi/RetroPie/splashscreens/carvalho-boot.mp4 >"$T/lista"
+    ok "abertura: toca o arcade" igual "$(abrir arcade)" arcade
+    echo 'RANDOMIZE="disabled"' >"$T/cfg"
+    ok "abertura: toca o arcade com a configuracao padrao" igual "$(abrir arcade)" arcade
+    echo 'RANDOMIZE="custom"' >"$T/cfg"
+    ok "abertura: aleatoria e escolha do usuario" igual "$(abrir retropie)" retropie
+    rm "$T/cfg"
+    echo /outra.png >"$T/lista"
+    ok "abertura: outra imagem e escolha do usuario" igual "$(abrir retropie)" retropie
+    printf '/a/carvalho-boot.mp4\n/outra.png\n' >"$T/lista"
+    ok "abertura: lista com mais itens e escolha do usuario" igual "$(abrir retropie)" retropie
+    rm "$T/lista"
+    ok "abertura: sem lista usa o RetroPie" igual "$(abrir retropie 2>/dev/null)" retropie
+    echo /a/carvalho-boot.mp4 >"$T/lista"
+    mv "$T/arcade" "$T/guardado"
+    ok "abertura: sem arcade usa o RetroPie" igual "$(abrir retropie)" retropie
+
+    printf '#!/bin/sh\necho arcade >>"$CHAMADAS"\nsleep 1\nexit 1\n' >"$T/arcade"; chmod +x "$T/arcade"
+    : >"$T/chamadas"; rm -f "$T/pid"
+    CHAMADAS="$T/chamadas" sh "$T/abertura.sh" 2>/dev/null
+    for _ in $(seq 30); do [ -s "$T/pid" ] && break; sleep 0.1; done
+    p="$(cat "$T/pid")"
+    for _ in $(seq 60); do grep -q retropie "$T/chamadas" && break; sleep 0.1; done; sleep 0.3
+    v="$(cat "$T/pid")"
+    ok "abertura: falha do arcade toca o video" igual "$(xargs <"$T/chamadas")" "arcade retropie"
+    ok "abertura: o login espera o video de reserva" kill -0 "$p"
+    ok "abertura: o RetroPie pode encerrar o video" test "$v" != "$p"
+    ok "abertura: termina com o video" acabou "$p"
+
+    printf '#!/bin/sh\ntrap "echo parou >>\\"$CHAMADAS\\"; exit 0" TERM\necho arcade >>"$CHAMADAS"\nfor i in 1 2 3 4 5 6 7 8; do sleep 0.5; done\necho inteiro >>"$CHAMADAS"\n' >"$T/arcade"
+    : >"$T/chamadas"; rm -f "$T/pid"
+    CHAMADAS="$T/chamadas" sh "$T/abertura.sh"
+    for _ in $(seq 50); do grep -q arcade "$T/chamadas" && break; sleep 0.1; done
+    p="$(cat "$T/pid")"; kill "$p"
+    ok "abertura: encerrada pelo RetroPie, termina" acabou "$p"
+    ok "abertura: encerrada, para o arcade e nao toca o video" igual "$(xargs <"$T/chamadas")" "arcade parou"
 }
 
 # Carrega o hook como o shell de login faria, com comandos falsos no PATH.

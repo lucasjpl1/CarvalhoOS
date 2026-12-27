@@ -6,7 +6,7 @@ assets/
 │   ├── logo-carvalho.png        # Monograma oficial "C" (PNG transparente, 512x512)
 │   ├── logo-carvalho.blend      # Modelo 3D do monograma (Blender 5.3)
 │   ├── boot-splash.blend        # Cena da animação de boot (fonte do MP4)
-│   └── boot-splash.mp4          # Animação de boot 3D pré-renderizada (H.264, 8-15s)
+│   └── boot-splash.mp4          # Abertura de reserva, em vídeo 3D (H.264, 8-15s)
 ├── consoles/                    # Planejado: fotos em estúdio escuro (512x512)
 │   ├── arcade.png
 │   ├── megadrive.png

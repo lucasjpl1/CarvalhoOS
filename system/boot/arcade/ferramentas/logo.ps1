@@ -2,7 +2,7 @@
 Add-Type -AssemblyName System.Drawing
 $n = 128
 $arcade = Split-Path $PSScriptRoot
-$logo = [Drawing.Bitmap]::FromFile((Resolve-Path "$arcade\..\..\assets\brand\logo-carvalho.png"))
+$logo = [Drawing.Bitmap]::FromFile((Resolve-Path "$arcade\..\..\..\assets\brand\logo-carvalho.png"))
 $b = New-Object Drawing.Bitmap $n, $n
 $g = [Drawing.Graphics]::FromImage($b)
 $g.InterpolationMode = 'HighQualityBicubic'

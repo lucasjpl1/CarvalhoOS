@@ -1,6 +1,6 @@
-# Abertura arcade em C++ (experimental)
+# Abertura arcade em C++
 
-> **Status:** protótipo opcional. O boot do CarvalhoOS continua sendo o vídeo do logo 3D. Nada aqui é instalado pelo `scripts/instalar-boot.sh`, e nada foi testado em um Raspberry Pi real.
+> **Status:** é a abertura do CarvalhoOS, compilada e instalada pelo `scripts/instalar-boot.sh`. Se ela falhar, toca o vídeo do logo 3D. **Nada foi testado em um Raspberry Pi real.**
 
 Animação original no estilo fliperama: uma bolota barbeira corre e pula tufos de cabelo, e folhas douradas formam o "C" da Carvalho. Dura 10 s e é desenhada em tempo real, sem GPU, sem ambiente gráfico e sem som.
 
@@ -13,14 +13,16 @@ Prévia em vídeo: [arcade.mp4](arcade.mp4) (30 fps).
 | --- | --- |
 | `arcade.cpp`, `logo.h` | A animação. Desenha em 480x270 e amplia por número inteiro (4x em 1080p) |
 | `arcade.mp4`, `previa.png` | Prévia, gerada a partir dos quadros do próprio programa |
-| `medir.cpp`, `comparar.sh` | Medição contra o vídeo atual |
+| `medir.cpp`, `comparar.sh` | Medição contra o vídeo do logo |
 | `ferramentas/` | Geram `logo.h` (PowerShell, no Windows) e `arcade.mp4` (Blender) |
 
-## Compilar
+## Compilar à mão
+O instalador já faz isso. Só é preciso para mexer na animação ou medir.
+
 No Debian ou Raspberry Pi OS, com `g++`, `pkg-config` e `libdrm-dev`:
 
 ```bash
-cd experimentos/arcade
+cd system/boot/arcade
 g++ -std=c++17 -O2 -Wall -Wextra arcade.cpp $(pkg-config --cflags --libs libdrm) -o arcade
 g++ -std=c++17 -O2 -Wall -Wextra medir.cpp -o medir
 ```
@@ -41,7 +43,7 @@ Opções: `--fps 1-120`, `--seg 4-60` (duração) e `--quadros PASTA` (grava os 
 sudo ./comparar.sh 3
 ```
 
-Toca, com cache frio e em ordem intercalada, o vídeo atual, esta abertura em MP4 e a versão em C++ a 30 e 60 fps. O tocador padrão é o `mpv`; `PLAYER` e `NOME` trocam o comando e o nome do processo. Uma linha `INVÁLIDO` indica que o tocador falhou. Se a tela não for encontrada, informe a placa:
+Toca, com cache frio e em ordem intercalada, o vídeo do logo, esta abertura em MP4 e a versão em C++ a 30 e 60 fps. O tocador padrão é o `mpv`; `PLAYER` e `NOME` trocam o comando e o nome do processo. Uma linha `INVÁLIDO` indica que o tocador falhou. Se a tela não for encontrada, informe a placa:
 
 ```bash
 sudo PLAYER="mpv --no-config --vo=drm --drm-device=/dev/dri/card0 --no-audio --no-input-terminal" ./comparar.sh 3
@@ -58,7 +60,7 @@ Hyper-V no PC, Debian 12, 4 vCPU, 1920x1080, vídeo tocado pelo `mpv`. Faixa das
 
 **Só a abertura, 5 repetições, cache frio:**
 
-| | Vídeo atual | Esta abertura em MP4 | C++ 30 fps | C++ 60 fps |
+| | Vídeo do logo | Esta abertura em MP4 | C++ 30 fps | C++ 60 fps |
 | --- | --- | --- | --- | --- |
 | Primeira imagem | 0,59 a 0,69 s | 0,58 a 0,93 s | 0,02 s | 0,02 a 0,03 s |
 | CPU por abertura | 6,0 a 6,4 s | 5,7 a 6,1 s | 0,45 a 0,49 s | 0,89 a 0,92 s |
@@ -67,7 +69,7 @@ Hyper-V no PC, Debian 12, 4 vCPU, 1920x1080, vídeo tocado pelo `mpv`. Faixa das
 
 **Boot inteiro, 3 repetições, contado de fora da VM (precisão de cerca de 0,4 s):**
 
-| | Vídeo atual | C++ 60 fps |
+| | Vídeo do logo | C++ 60 fps |
 | --- | --- | --- |
 | Primeira imagem da abertura | 6,2 a 6,7 s | 4,6 a 5,5 s |
 | Menu na tela | 17,4 a 18,1 s | 15,7 a 16,5 s |
@@ -80,6 +82,3 @@ O custo do vídeo vem do tocador, não do desenho: a mesma animação em MP4 pes
 * A TV é usada no modo que ela indica como preferido, sem escolher outro. Se ele não for de 60 Hz, a cadência pode ficar irregular.
 * Precisa de tela de pelo menos 480x270. Fora de múltiplos desse tamanho, sobram bordas pretas. Testado em 1920x1080 e 1024x768; em 640x480 rodou, mas a imagem não foi conferida.
 * Só uma tela, sem som, e o programa precisa ser compilado no aparelho.
-
-## Para virar o boot de verdade
-Só depois da medição no Pi. Faltaria o instalador compilar e instalar o programa, chamá-lo no lugar do vídeo e desfazer isso, com os mesmos testes do boot atual.

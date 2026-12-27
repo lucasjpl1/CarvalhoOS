@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
-# Boot limpo do CarvalhoOS: esconde os textos do Linux e toca o vídeo do logo.
+# Boot limpo do CarvalhoOS: esconde os textos do Linux e toca a abertura arcade.
 # Rodar no Raspberry Pi, depois de instalar o RetroPie:
 #   sudo bash scripts/instalar-boot.sh
+#   sudo bash scripts/instalar-boot.sh --video      (vídeo do logo 3D, sem o arcade)
 #   sudo bash scripts/instalar-boot.sh --desfazer
 # Pode ser executado mais de uma vez.
 set -Eeuo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OBRA=
 RAIZ="${CARVALHO_RAIZ:-}" # só para testes: usa uma pasta no lugar de /
 
 erro() { echo "ERRO: $*" >&2; exit 1; }
 
 case "${1:-}" in
-    "" | --desfazer) ;;
+    "" | --video | --desfazer) ;;
     *) erro "opção desconhecida: $1" ;;
 esac
 if [[ -z "$RAIZ" && $EUID -ne 0 ]]; then erro "rode com sudo"; fi
@@ -33,6 +35,8 @@ GETTY="$RAIZ/etc/systemd/system/getty@tty1.service.d/carvalho.conf"
 AUTOSTART="$RAIZ/opt/retropie/configs/all/autostart.sh"
 VIDEO="$CASA/RetroPie/splashscreens/carvalho-boot.mp4"
 VIDEO_LISTA="${VIDEO#"$RAIZ"}"
+PROGRAMAS="$RAIZ/usr/local/lib/carvalhoos" # arcade e abertura.sh
+UNIDADE="$RAIZ/etc/systemd/system/asplashscreen.service.d/carvalho.conf"
 
 # quiet redefine o loglevel para 4, por isso loglevel=3 precisa vir depois
 NOSSOS="console=tty3 quiet loglevel=3 splash logo.nologo vt.global_cursor_default=0 plymouth.enable=0"
@@ -143,7 +147,7 @@ lista_nossa() { [[ -f "$LISTA" ]] && grep -qxF "$VIDEO_LISTA" "$LISTA"; }
 tem_bloco() { grep -q '^# >>> CarvalhoOS' "$CONFIG"; }
 lista_guardada() { [[ -e "$ESTADO/splashscreen.list" || -e "$ESTADO/sem-lista" ]]; }
 tem_sinais() {
-    tem_bloco || lista_nossa || [[ -e "$ESPERA" || -e "$GETTY" ]] ||
+    tem_bloco || lista_nossa || [[ -e "$ESPERA" || -e "$GETTY" || -e "$UNIDADE" ]] ||
         { [[ -f "$AUTOSTART" ]] && grep -qxF "$MENU_NOSSO" "$AUTOSTART"; }
 }
 # Itens de um arquivo, separados por um espaço, com espaço no fim
@@ -293,6 +297,31 @@ instalar_video() {
     [[ -n "$RAIZ" ]] || systemctl enable asplashscreen
 }
 
+# Compila antes de qualquer alteração: sem compilador, nada muda
+compilar_arcade() {
+    OBRA="$(mktemp -d)"
+    trap 'rm -f "$OBRA/arcade"; rmdir "$OBRA"' EXIT
+    echo "Compilando a abertura..."
+    g++ -std=c++17 -O2 -I/usr/include/libdrm "$REPO/system/boot/arcade/arcade.cpp" -ldrm -o "$OBRA/arcade" && [[ -s "$OBRA/arcade" ]] ||
+        erro "não foi possível compilar a abertura; nada foi alterado. Instale o que falta com: sudo apt install -y g++ libdrm-dev. Ou use --video para ficar com o vídeo do logo"
+}
+
+# O vídeo continua instalado, como reserva. A unidade entra por último ao instalar e
+# sai primeiro ao remover: ela nunca aponta para um arquivo que não existe
+instalar_arcade() {
+    install -D -m 755 "$OBRA/arcade" "$PROGRAMAS/arcade"
+    install -m 755 "$REPO/system/boot/abertura.sh" "$PROGRAMAS/abertura.sh"
+    sync
+    mkdir -p "$(dirname "$UNIDADE")"
+    printf '%s\n' '[Service]' 'ExecStart=' "ExecStart=${PROGRAMAS#"$RAIZ"}/abertura.sh" >"$UNIDADE"
+}
+remover_arcade() {
+    rm -f "$UNIDADE"
+    sync
+    rm -f "$PROGRAMAS/arcade" "$PROGRAMAS/abertura.sh"
+    rmdir "$PROGRAMAS" "$(dirname "$UNIDADE")" 2>/dev/null || true # ficam, se houver algo do usuário
+}
+
 login_silencioso() {
     if [[ ! -e "$CASA/.hushlogin" ]]; then
         touch "$CASA/.hushlogin"
@@ -334,6 +363,7 @@ config_com_bloco() { config_sem_bloco && printf '%s\n' "$BLOCO"; }
 instalar() {
     guardar_estado
     instalar_video
+    if [[ -n "$OBRA" ]]; then instalar_arcade; else remover_arcade; fi
     login_silencioso
     trocar_menu "$MENU_ORIGINAL" "$MENU_NOSSO"
     grep -qxF "$MENU_NOSSO" "$AUTOSTART" ||
@@ -384,6 +414,7 @@ desfazer() {
     rm -f "$ESTADO/cmdline.mudou" "$ESTADO/cmdline.mudando" "$ESTADO/cmdline.voltando"
     rm -f "$ESTADO/cmdline.removidos"
     sync
+    remover_arcade
     # Se o usuário escolheu outra abertura depois, a lista dele fica
     if lista_nossa; then
         # Um passo só: parar no meio não pode deixar uma lista vazia para trás
@@ -414,6 +445,7 @@ if [[ "${1:-}" != --desfazer ]]; then
     [[ -f "$RAIZ/opt/retropie/supplementary/splashscreen/asplashscreen.sh" ]] || erro "instale o RetroPie antes (módulo splashscreen ausente)"
     [[ -f "$AUTOSTART" ]] || erro "ative antes o início automático do menu (retropie_packages.sh autostart enable)"
     [[ -s "$REPO/assets/brand/boot-splash.mp4" ]] || erro "assets/brand/boot-splash.mp4 não encontrado"
+    [[ "${1:-}" == --video ]] || compilar_arcade
 fi
 
 trap 'echo "Algo falhou no meio do caminho. Para voltar ao boot original: sudo bash scripts/instalar-boot.sh --desfazer" >&2' ERR

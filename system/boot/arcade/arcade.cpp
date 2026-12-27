@@ -1,4 +1,4 @@
-// Prototipo experimental, fora do boot atual: abertura arcade original do CarvalhoOS, desenhada em tempo real.
+// Abertura do CarvalhoOS, desenhada em tempo real. Compilada e instalada por scripts/instalar-boot.sh.
 // Desenha em 480x270 e amplia 4x (pixel nitido) para 1920x1080 via DRM/KMS, sem GPU nem ambiente grafico.
 //   ./arcade [--fps 60|30] [--seg 10]      toca na tela
 //   ./arcade --quadros PASTA [--fps 30]    grava os quadros em BMP (para gerar o MP4 equivalente)

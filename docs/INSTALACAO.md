@@ -1,6 +1,6 @@
 # Instalação no Raspberry Pi 4
 
-> **Status:** testado só em máquina virtual (Debian 12, com mpv no lugar do VLC) e em testes simulados. **Ainda não validado em um Raspberry Pi real.** Falta conferir no Pi: o vídeo tocando no VLC, a tela arco-íris (`config.txt`), o tempo real de boot e o corte de energia com o cartão SD.
+> **Status:** testado só em máquina virtual (Debian 12, com mpv no lugar do VLC) e em testes simulados. **Ainda não validado em um Raspberry Pi real.** Falta conferir no Pi: a abertura arcade na TV, o vídeo de reserva no VLC, a tela arco-íris (`config.txt`), o tempo real de boot e o corte de energia com o cartão SD.
 
 ## 1. Gravar o sistema
 No Raspberry Pi Imager, escolha **Raspberry Pi OS (Legacy, 64-bit) Lite**, baseado no Debian 12 "Bookworm".
@@ -27,6 +27,7 @@ Confirme que o EmulationStation abre antes de seguir.
 ## 3. Aplicar o boot do CarvalhoOS
 
 ```bash
+sudo apt install -y g++ libdrm-dev
 git clone -b dev https://github.com/lucasjpl1/CarvalhoOS.git ~/CarvalhoOS
 sudo bash ~/CarvalhoOS/scripts/instalar-boot.sh
 sudo reboot
@@ -34,13 +35,20 @@ sudo reboot
 
 O `-b dev` é necessário enquanto os scripts não estiverem na `main`. Depois do merge de `dev` em `main`, ele sai do comando.
 
-O script pode ser executado de novo sem problema, por exemplo depois de trocar o vídeo. Ele:
+O script pode ser executado de novo sem problema, por exemplo depois de atualizar o repositório. Ele:
 
 * acrescenta os parâmetros de boot silencioso ao `cmdline.txt`, preservando os existentes;
 * desliga a tela arco-íris no `config.txt`;
-* define `boot-splash.mp4` como vídeo de abertura e espera ele terminar antes de abrir o menu;
+* compila a abertura arcade e a toca no lugar da abertura do RetroPie, esperando ela terminar antes de abrir o menu;
+* instala o vídeo do logo 3D (`boot-splash.mp4`) como reserva, para o caso de a abertura arcade falhar;
 * esconde os textos do login automático;
 * faz os avisos de abertura do menu saírem em preto sobre preto. Eles não vão para um arquivo de log.
+
+Sem o `g++` ou a `libdrm-dev`, o script avisa e não altera nada.
+
+### Escolher a abertura
+* **Vídeo do logo 3D no lugar do arcade:** `sudo bash ~/CarvalhoOS/scripts/instalar-boot.sh --video`. Não precisa compilar. Para voltar ao arcade, rode sem o `--video`.
+* **Outra abertura pelo menu do RetroPie:** vale a sua escolha. O arcade só toca enquanto o `/etc/splashscreen.list` tiver apenas o `carvalho-boot.mp4` e a opção aleatória estiver desligada.
 
 ### Depois de mudar o início automático
 * **Reativou o autostart no RetroPie?** Ele volta a gravar a linha simples do menu, e os avisos reaparecem. Execute o `instalar-boot.sh` de novo.
@@ -48,8 +56,9 @@ O script pode ser executado de novo sem problema, por exemplo depois de trocar o
 
 ## 4. Conferir
 - [ ] Nenhum texto do Linux aparece entre ligar e o menu.
-- [ ] O vídeo toca inteiro, sem travar nem ser cortado.
-- [ ] `systemd-analyze` abaixo de 25 s (meta do projeto). Ele não conta a espera do vídeo.
+- [ ] A abertura arcade toca inteira, sem travar nem ser cortada. Os números dela saem em `journalctl -b -u asplashscreen`: `pulados` deve ser 0 ou perto disso.
+- [ ] Com `--video`, o vídeo do logo também toca inteiro. Ele é a reserva.
+- [ ] `systemd-analyze` abaixo de 25 s (meta do projeto). Ele não conta a espera da abertura.
 - [ ] Tempo total entre ligar o Pi e o menu aparecer, medido com cronômetro e anotado.
 
 ## Se algo der errado
@@ -69,7 +78,7 @@ O script guarda em `/var/lib/carvalhoos` o que mudou do boot original. Se essa p
 
 1. No `/boot/firmware/cmdline.txt`, apague `console=tty3 quiet loglevel=3 splash logo.nologo vt.global_cursor_default=0 plymouth.enable=0` e recoloque o console que você usava. O padrão do Raspberry Pi OS é `console=tty1`. Mantenha o resto em uma única linha, principalmente `root=`.
 2. No `/boot/firmware/config.txt`, apague as linhas entre `# >>> CarvalhoOS` e `# <<< CarvalhoOS`, incluindo essas duas.
-3. Apague `/etc/profile.d/04-carvalho-splash.sh` e `/etc/systemd/system/getty@tty1.service.d/carvalho.conf`.
+3. Apague `/etc/profile.d/04-carvalho-splash.sh`, `/etc/systemd/system/getty@tty1.service.d/carvalho.conf`, `/etc/systemd/system/asplashscreen.service.d/carvalho.conf` e a pasta `/usr/local/lib/carvalhoos`.
 4. No `/etc/splashscreen.list`, troque a linha que termina em `carvalho-boot.mp4` pela abertura que você usava. A padrão do RetroPie é `/opt/retropie/supplementary/splashscreen/retropie-default.png`.
 5. No `/opt/retropie/configs/all/autostart.sh`, troque a linha que contém `emulationstation` por `emulationstation #auto`.
 6. Apague `~/RetroPie/splashscreens/carvalho-boot.mp4`. Se quiser de volta as mensagens de login no console, apague também `~/.hushlogin`.
