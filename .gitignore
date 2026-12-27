@@ -3,15 +3,30 @@ roms/
 bios/
 saves/
 states/
+*.srm
+*.state*
+
+# Imagens de disco
+*.img
+*.img.xz
+*.vhd
+*.vhdx
+*.iso
 
 # Mídia de terceiros gerada pelo Skraper
 assets/games/*/snaps/*
 assets/games/*/boxart/*
+assets/games/*/videos/
+gamelist.xml
 !assets/games/*/*/.gitkeep
 
 # Segredos e configuração local
 .env
+.env.*
 wpa_supplicant.conf
+userconf.txt
+id_rsa*
+id_ed25519*
 *.pem
 *.key
 
