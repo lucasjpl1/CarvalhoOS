@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<gameList>
+	<game>
+		<path>./Libbet and the Magic Floor.gb</path>
+		<name>Libbet and the Magic Floor</name>
+		<desc>Role e pule pelo salão sem perder o caminho. Quebra-cabeça rápido, com fases curtas.</desc>
+		<image>~/.emulationstation/carvalho/telas/libbet.png</image>
+		<players>1</players>
+	</game>
+</gameList>

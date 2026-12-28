@@ -2,10 +2,10 @@
 
 Console retrô personalizado para a sala de espera da Barbearia Carvalho (`barbeariacarvalho.com.br`), com o monograma oficial "C" com folhas de carvalho em PNG transparente.
 
-> **Status:** hoje o repositório contém o boot limpo com a abertura arcade, seu teste simulado, os arquivos da marca e a documentação. Os itens marcados como *planejado* ainda não existem aqui.
+> **Status:** hoje o repositório contém o boot limpo com a abertura arcade, o instalador de emuladores e jogos livres, o tema do menu, o pendrive de jogos, a memória comprimida, o modo quiosque, os testes e a documentação. Os itens marcados como *planejado* ainda não existem aqui.
 
 ## Hardware alvo
-Raspberry Pi 4 (GPU VideoCore VI, OpenGL ES 3.1).
+Raspberry Pi 4 com 1 GB de RAM (GPU VideoCore VI, OpenGL ES 3.1).
 
 * *Planejado:* overclock seguro com dissipador + cooler ativo (CPU ~2.0 GHz, GPU 600–750 MHz).
 * SSD via USB 3.0 recomendado para reduzir tempo de boot e carregamento.
@@ -23,10 +23,10 @@ Raspberry Pi 4 (GPU VideoCore VI, OpenGL ES 3.1).
 ## Sistema operacional
 Base pronta, separada da camada de customização versionada neste repositório:
 
-* **Existe:** ajustes de boot (`scripts/instalar-boot.sh` e `system/boot/`).
-* **Planejado:** temas XML do EmulationStation, mapeamentos de controle, scripts de GPIO/power, `retroarch.cfg`, modo quiosque, reinício automático do menu e OverlayFS.
+* **Existe:** tudo o que o `scripts/instalar-tudo.sh` aplica: boot, emuladores, tema, pendrive, memória e modo quiosque, com reinício automático do menu.
+* **Planejado:** mapeamentos de controle, scripts de GPIO/power e OverlayFS.
 
-**Decisão:** RetroPie sobre Raspberry Pi OS Lite 64-bit (Legacy, Debian 12 "Bookworm"). O RetroPie roda sobre um Linux comum com `systemd`, o que permite o modo quiosque (planejado) descrito em [UI_RULES.md](UI_RULES.md). A Bookworm é a versão mais recente com pacotes prontos do RetroPie. Ver [INSTALACAO.md](INSTALACAO.md).
+**Decisão:** RetroPie sobre Raspberry Pi OS Lite 64-bit (Legacy, Debian 12 "Bookworm"). O RetroPie roda sobre um Linux comum com `systemd`, o que permite o [modo quiosque](QUIOSQUE.md). A Bookworm é a versão mais recente com pacotes prontos do RetroPie. Ver [INSTALACAO.md](INSTALACAO.md).
 
 ## Boot limpo e animação
 Na Bookworm, os arquivos de boot ficam em `/boot/firmware/`; em versões anteriores, em `/boot/`. O script aceita os dois.

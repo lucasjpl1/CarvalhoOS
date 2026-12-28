@@ -2,6 +2,8 @@
 
 > **Status:** testado só em máquina virtual (Debian 12, com mpv no lugar do VLC) e em testes simulados. **Ainda não validado em um Raspberry Pi real.** Falta conferir no Pi: a abertura arcade na TV, o vídeo de reserva no VLC, a tela arco-íris (`config.txt`), o tempo real de boot e o corte de energia com o cartão SD.
 
+> **Quer o console inteiro em um comando?** Siga o [Guia](GUIA.md). Esta página detalha a abertura e a instalação manual.
+
 ## 1. Gravar o sistema
 No Raspberry Pi Imager, escolha **Raspberry Pi OS (Legacy, 64-bit) Lite**, baseado no Debian 12 "Bookworm".
 

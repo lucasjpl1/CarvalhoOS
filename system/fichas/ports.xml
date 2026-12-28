@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<gameList>
+	<game>
+		<path>./2048.sh</path>
+		<name>2048</name>
+		<desc>Junte números iguais até chegar ao 2048. Uma partida cabe em poucos minutos.</desc>
+		<image>~/.emulationstation/carvalho/telas/2048.png</image>
+		<players>1</players>
+	</game>
+	<game>
+		<path>./SuperTux.sh</path>
+		<name>SuperTux</name>
+		<desc>Corra, pule e derrote inimigos em um mundo gelado. Plataforma clássica.</desc>
+		<image>~/.emulationstation/carvalho/telas/supertux.png</image>
+		<players>1</players>
+	</game>
+	<game>
+		<path>./SuperTuxKart.sh</path>
+		<name>SuperTuxKart</name>
+		<desc>Corrida de kart com itens e atalhos. Jogue sozinho ou divida a tela com os amigos.</desc>
+		<players>1-4</players>
+	</game>
+</gameList>

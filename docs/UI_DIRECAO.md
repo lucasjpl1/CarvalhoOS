@@ -1,6 +1,6 @@
 # Direção de arte da UI
 
-> **Status:** direção de design. Nada deste documento está implementado. O protótipo é uma referência visual, não a UI instalada: hoje o console abre o EmulationStation com o tema padrão do RetroPie.
+> **Status:** direção de design. O [tema do menu](TEMA.md) já usa a paleta do `UI_RULES.md`; a Bolota barbeira aparece na abertura e na tela de descanso. O protótipo é uma referência visual, não a UI instalada.
 
 Complementa o [UI_RULES.md](UI_RULES.md), que continua valendo para telas, medidas, navegação e modo quiosque.
 

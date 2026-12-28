@@ -1,0 +1,251 @@
+<!-- Tema da Barbearia Carvalho para o EmulationStation do RetroPie. Regras em docs/UI_RULES.md. -->
+<theme>
+	<formatVersion>6</formatVersion>
+	<resolution>1920 1080</resolution>
+	<variables>
+		<creme>F4EBD0</creme>
+		<dourado>C5A059</dourado>
+		<cinza>A0A0A0</cinza>
+		<serifa>./fontes/PlayfairDisplay-Bold.ttf</serifa>
+		<lista>./fontes/Inter-Medium.ttf</lista>
+	</variables>
+
+	<!-- Comum a todas as telas -->
+	<view name="system, basic, detailed, video, grid">
+		<image name="fundo" extra="true">
+			<path>./arte/fundo.png</path>
+			<pos>0 0</pos>
+			<size>1920 1080</size>
+			<zIndex>0</zIndex>
+		</image>
+		<image name="scanlines" extra="true">
+			<path>./arte/scanlines.png</path>
+			<tile>true</tile>
+			<pos>0 0</pos>
+			<size>1920 1080</size>
+			<zIndex>90</zIndex>
+		</image>
+		<image name="freeplay" extra="true">
+			<path>./arte/freeplay.svg</path>
+			<pos>1824 54</pos>
+			<origin>1 0</origin>
+			<size>330 56</size>
+			<zIndex>10</zIndex>
+		</image>
+		<image name="filete" extra="true">
+			<path>./arte/filete.svg</path>
+			<pos>96 962</pos>
+			<size>1728 2</size>
+			<zIndex>10</zIndex>
+		</image>
+		<!-- A ajuda do sistema só existe em inglês: o rodapé do tema fica no lugar -->
+		<helpsystem name="help">
+			<pos>0 2000</pos>
+			<textColor>00000000</textColor>
+			<iconColor>00000000</iconColor>
+		</helpsystem>
+	</view>
+
+	<!-- Tela 1: consoles -->
+	<view name="system">
+		<image name="marca" extra="true">
+			<path>./arte/logo-carvalho.png</path>
+			<pos>96 48</pos>
+			<maxSize>84 84</maxSize>
+			<zIndex>10</zIndex>
+		</image>
+		<text name="nome" extra="true">
+			<text>Barbearia Carvalho</text>
+			<fontPath>${serifa}</fontPath>
+			<fontSize>48</fontSize>
+			<color>${creme}</color>
+			<pos>204 40</pos>
+			<size>1200 64</size>
+			<zIndex>10</zIndex>
+		</text>
+		<image name="subtitulo" extra="true">
+			<path>./arte/subtitulo.svg</path>
+			<pos>206 110</pos>
+			<maxSize>800 20</maxSize>
+			<zIndex>10</zIndex>
+		</image>
+		<image name="foco" extra="true">
+			<path>./arte/foco.svg</path>
+			<pos>960 550</pos>
+			<origin>0.5 0.5</origin>
+			<size>472 656</size>
+			<zIndex>20</zIndex>
+		</image>
+		<!-- O console em foco fica maior; os vizinhos ficam menores e apagados -->
+		<carousel name="systemcarousel">
+			<type>horizontal</type>
+			<pos>96 250</pos>
+			<size>1728 580</size>
+			<color>00000000</color>
+			<!-- Fração da tela (240 x 315 px), não pixels: em pixels o menu pede 1 TB de memória e cai -->
+			<logoSize>0.125 0.291667</logoSize>
+			<logoScale>1.6875</logoScale>
+			<maxLogoCount>5</maxLogoCount>
+			<zIndex>40</zIndex>
+		</carousel>
+		<!-- Só aparece se um console não tiver card -->
+		<text name="logoText">
+			<fontPath>${serifa}</fontPath>
+			<fontSize>36</fontSize>
+			<color>${creme}</color>
+			<alignment>center</alignment>
+			<forceUppercase>false</forceUppercase>
+			<text>${system.fullName}</text>
+		</text>
+		<image name="contagem" extra="true">
+			<pos>960 770</pos>
+			<origin>0.5 0</origin>
+			<maxSize>360 30</maxSize>
+			<zIndex>50</zIndex>
+		</image>
+		<text name="systemInfo">
+			<color>00000000</color>
+			<backgroundColor>00000000</backgroundColor>
+		</text>
+		<image name="rodape" extra="true">
+			<path>./arte/rodape-consoles.svg</path>
+			<pos>96 978</pos>
+			<size>1728 48</size>
+			<zIndex>10</zIndex>
+		</image>
+	</view>
+
+	<!-- Tela 2: jogos -->
+	<view name="basic, detailed, video, grid">
+		<!-- Depois de um jogo, o menu reescreve o logoText com o nome original: o título é um texto nosso -->
+		<text name="logoText">
+			<pos>0 2000</pos>
+			<color>00000000</color>
+		</text>
+		<text name="titulo" extra="true">
+			<fontPath>${serifa}</fontPath>
+			<fontSize>56</fontSize>
+			<color>${creme}</color>
+			<alignment>left</alignment>
+			<forceUppercase>false</forceUppercase>
+			<pos>204 36</pos>
+			<size>1300 72</size>
+			<text>${system.fullName}</text>
+			<zIndex>20</zIndex>
+		</text>
+		<image name="marca" extra="true">
+			<path>./arte/logo-carvalho.png</path>
+			<pos>96 48</pos>
+			<maxSize>84 84</maxSize>
+			<zIndex>10</zIndex>
+		</image>
+		<image name="contagem" extra="true">
+			<pos>206 110</pos>
+			<maxSize>480 20</maxSize>
+			<zIndex>10</zIndex>
+		</image>
+		<image name="moldura" extra="true">
+			<path>./arte/moldura.svg</path>
+			<pos>1072 170</pos>
+			<size>752 576</size>
+			<zIndex>10</zIndex>
+		</image>
+		<image name="semImagem" extra="true">
+			<path>./arte/logo-carvalho.png</path>
+			<pos>1448 458</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>260 260</maxSize>
+			<color>FFFFFF30</color>
+			<zIndex>12</zIndex>
+		</image>
+		<image name="rodape" extra="true">
+			<path>./arte/rodape-jogos.svg</path>
+			<pos>96 978</pos>
+			<size>1728 48</size>
+			<zIndex>10</zIndex>
+		</image>
+		<text name="md_lbl_rating, md_lbl_releasedate, md_lbl_developer, md_developer, md_lbl_publisher, md_publisher, md_lbl_genre, md_genre, md_lbl_players, md_lbl_lastplayed, md_lbl_playcount, md_playcount">
+			<visible>false</visible>
+		</text>
+		<datetime name="md_releasedate, md_lastplayed">
+			<visible>false</visible>
+		</datetime>
+		<rating name="md_rating">
+			<visible>false</visible>
+		</rating>
+		<image name="md_thumbnail, md_marquee">
+			<visible>false</visible>
+		</image>
+	</view>
+	<view name="basic, detailed, video">
+		<textlist name="gamelist">
+			<pos>96 170</pos>
+			<size>900 738</size>
+			<fontPath>${lista}</fontPath>
+			<fontSize>36</fontSize>
+			<lineSpacing>2.27</lineSpacing>
+			<alignment>left</alignment>
+			<horizontalMargin>70</horizontalMargin>
+			<forceUppercase>false</forceUppercase>
+			<selectorImagePath>./arte/seletor.svg</selectorImagePath>
+			<selectorColor>FFFFFFFF</selectorColor>
+			<selectorHeight>78</selectorHeight>
+			<selectorOffsetY>-10</selectorOffsetY>
+			<selectedColor>${creme}</selectedColor>
+			<primaryColor>${cinza}</primaryColor>
+			<secondaryColor>${dourado}</secondaryColor>
+			<zIndex>30</zIndex>
+		</textlist>
+	</view>
+	<view name="detailed, video">
+		<image name="md_image">
+			<pos>1448 458</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>704 528</maxSize>
+			<zIndex>30</zIndex>
+		</image>
+		<image name="jogadores" extra="true">
+			<path>./arte/jogadores.svg</path>
+			<pos>1696 768</pos>
+			<size>128 48</size>
+			<zIndex>10</zIndex>
+		</image>
+		<text name="md_players">
+			<pos>1700 768</pos>
+			<size>84 48</size>
+			<fontPath>${lista}</fontPath>
+			<fontSize>34</fontSize>
+			<alignment>center</alignment>
+			<color>${creme}</color>
+			<zIndex>30</zIndex>
+		</text>
+		<text name="md_name">
+			<pos>1072 764</pos>
+			<size>600 56</size>
+			<fontPath>${lista}</fontPath>
+			<fontSize>38</fontSize>
+			<color>${creme}</color>
+			<zIndex>30</zIndex>
+		</text>
+		<text name="md_description">
+			<pos>1072 832</pos>
+			<size>752 118</size>
+			<fontPath>${lista}</fontPath>
+			<fontSize>28</fontSize>
+			<lineSpacing>1.4</lineSpacing>
+			<color>${cinza}</color>
+			<zIndex>30</zIndex>
+		</text>
+	</view>
+	<view name="video">
+		<video name="md_video">
+			<pos>1448 458</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>704 528</maxSize>
+			<delay>1</delay>
+			<showSnapshotNoVideo>true</showSnapshotNoVideo>
+			<showSnapshotDelay>true</showSnapshotDelay>
+			<zIndex>31</zIndex>
+		</video>
+	</view>
+</theme>

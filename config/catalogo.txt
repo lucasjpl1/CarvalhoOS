@@ -1,0 +1,383 @@
+# Catálogo de jogos do CarvalhoOS, conferido por scripts/conferir-jogos.sh.
+# [pastas em ~/RetroPie/roms] e, abaixo, um jogo por linha. Nos fliperamas, "= nome"
+# é o nome do arquivo .zip. "|" separa nomes alternativos do mesmo jogo.
+# Este arquivo só tem nomes: os jogos não acompanham o CarvalhoOS.
+
+[arcade neogeo fba mame-libretro]
+The King of Fighters '95 = kof95
+The King of Fighters '96 = kof96
+The King of Fighters '97 = kof97
+The King of Fighters '98 = kof98
+The King of Fighters '99 = kof99
+The King of Fighters 2002 = kof2002
+Street Fighter II' Champion Edition = sf2ce
+Super Street Fighter II Turbo = ssf2t
+Street Fighter Alpha 2 = sfa2
+Street Fighter Alpha 3 = sfa3
+Street Fighter III: 3rd Strike = sfiii3
+Marvel vs. Capcom = mvsc
+X-Men vs. Street Fighter = xmvsf
+Marvel Super Heroes = msh
+Vampire Savior = vsav
+Samurai Shodown II = samsho2
+Samurai Shodown IV = samsho4
+Fatal Fury Special = fatfursp
+Garou: Mark of the Wolves = garou
+Art of Fighting 2 = aof2
+Mortal Kombat = mk
+Mortal Kombat II = mk2
+Ultimate Mortal Kombat 3 = umk3
+Killer Instinct = kinst
+Cadillacs and Dinosaurs = dino
+Final Fight = ffight
+Captain Commando = captcomm
+The Punisher = punisher
+Knights of the Round = knights
+Dungeons & Dragons: Shadow over Mystara = ddsom
+Alien vs. Predator = avsp
+Teenage Mutant Ninja Turtles = tmnt
+The Simpsons = simpsons
+X-Men = xmen
+Double Dragon = ddragon
+Sengoku 3 = sengoku3
+Golden Axe: The Revenge of Death Adder = ga2
+Metal Slug = mslug
+Metal Slug 2 = mslug2
+Metal Slug X = mslugx
+Metal Slug 3 = mslug3
+Metal Slug 4 = mslug4
+Metal Slug 5 = mslug5
+Sunset Riders = ssriders
+Shock Troopers = shocktro
+Snow Bros. = snowbros
+Bubble Bobble = bublbobl
+Ghosts 'n Goblins = gng
+1942 = 1942
+1943 = 1943
+Aero Fighters 2 = sonicwi2
+Strikers 1945 II = s1945ii
+Raiden = raiden
+Pac-Man = pacman
+Ms. Pac-Man = mspacman
+Galaga = galaga
+Donkey Kong = dkong
+Frogger = frogger
+Dig Dug = digdug
+OutRun = outrun
+NBA Jam TE = nbajamte
+Super Sidekicks 2 = ssideki2
+Super Sidekicks 3 = ssideki3
+Windjammers = wjammers
+Puzzle Bobble = pbobble
+
+[snes sfc]
+Super Mario World
+Super Mario World 2: Yoshi's Island
+Super Mario All-Stars
+Donkey Kong Country
+Donkey Kong Country 2: Diddy's Kong Quest | Donkey Kong Country 2
+Donkey Kong Country 3: Dixie Kong's Double Trouble! | Donkey Kong Country 3
+Super Metroid
+Mega Man X
+Mega Man X2
+Mega Man X3
+Super Castlevania IV
+Contra III: The Alien Wars
+Aladdin | Disney's Aladdin
+The Lion King
+Goof Troop | Disney's Goof Troop
+Magical Quest Starring Mickey Mouse
+Super Ghouls 'n Ghosts
+Kirby Super Star
+Joe & Mac
+Top Gear
+Top Gear 2
+Top Gear 3000
+Super Mario Kart
+F-Zero
+Rock n' Roll Racing
+Biker Mice from Mars
+International Superstar Soccer
+International Superstar Soccer Deluxe
+Ronaldinho Campeonato Brasileiro 98 | Ronaldinho Soccer 98
+NBA Jam: Tournament Edition | NBA Jam TE
+Super Punch-Out!!
+Street Fighter II Turbo
+Super Street Fighter II
+Ultimate Mortal Kombat 3
+Killer Instinct
+Teenage Mutant Ninja Turtles IV: Turtles in Time
+Final Fight 3
+Battletoads & Double Dragon | Battletoads & Double Dragon: The Ultimate Team
+Mighty Morphin Power Rangers: The Movie
+Super Bomberman 4
+Super Bomberman 5
+The Legend of Zelda: A Link to the Past
+Chrono Trigger
+Super Mario RPG | Super Mario RPG: Legend of the Seven Stars
+Secret of Mana
+
+[megadrive genesis]
+Sonic the Hedgehog
+Sonic the Hedgehog 2
+Sonic the Hedgehog 3
+Sonic & Knuckles
+Castle of Illusion Starring Mickey Mouse | Castle of Illusion
+World of Illusion Starring Mickey Mouse and Donald Duck | World of Illusion
+QuackShot Starring Donald Duck | QuackShot
+Aladdin | Disney's Aladdin
+Earthworm Jim
+Earthworm Jim 2
+Shinobi III: Return of the Ninja Master | Shinobi III
+The Revenge of Shinobi
+Castlevania: Bloodlines
+Contra: Hard Corps
+Gunstar Heroes
+Vectorman
+Ristar
+Kid Chameleon
+ToeJam & Earl
+Comix Zone
+Streets of Rage
+Streets of Rage 2
+Streets of Rage 3
+Golden Axe
+Golden Axe II | Golden Axe 2
+Golden Axe III | Golden Axe 3
+Altered Beast
+Mortal Kombat II
+Ultimate Mortal Kombat 3
+Street Fighter II': Special Champion Edition
+Eternal Champions
+Yu Yu Hakusho: Makyo Toitsusen
+Road Rash
+Road Rash II | Road Rash 2
+Road Rash 3
+OutRun
+Super Hang-On
+Micro Machines: Turbo Tournament | Micro Machines: Turbo Tournament 96
+FIFA Soccer 95
+NBA Jam
+Columns
+Dr. Robotnik's Mean Bean Machine
+
+[psx]
+Tekken 2
+Tekken 3
+Bloody Roar
+Bloody Roar II | Bloody Roar 2
+Street Fighter EX2 Plus
+Marvel vs. Capcom | Marvel vs. Capcom: Clash of Super Heroes
+Mortal Kombat Trilogy
+Rival Schools | Rival Schools: United by Fate
+Soul Blade
+Dragon Ball GT: Final Bout
+WWF SmackDown! 2 | WWF SmackDown! 2: Know Your Role
+Crash Team Racing | CTR: Crash Team Racing
+Gran Turismo
+Gran Turismo 2
+Need for Speed III: Hot Pursuit
+Need for Speed: High Stakes
+Ridge Racer Type 4 | R4: Ridge Racer Type 4
+Driver | Driver: You Are the Wheelman
+Driver 2
+Twisted Metal 2
+Twisted Metal 4
+Vigilante 8
+Vigilante 8: 2nd Offense
+Road Rash 3D
+WipEout 3
+World Soccer Winning Eleven 2002 | Winning Eleven 2002
+World Soccer Winning Eleven 4 | Winning Eleven 4
+Tony Hawk's Pro Skater
+Tony Hawk's Pro Skater 2
+Tony Hawk's Pro Skater 3
+Dave Mirra Freestyle BMX
+NBA Live 2000
+Crash Bandicoot
+Crash Bandicoot 2: Cortex Strikes Back | Crash Bandicoot 2
+Crash Bandicoot 3: Warped | Crash Bandicoot: Warped
+Crash Bash
+Spyro the Dragon
+Spyro: Year of the Dragon
+Castlevania: Symphony of the Night
+Mega Man X4
+Pepsiman
+Spider-Man
+Jackie Chan Stuntmaster
+Resident Evil 2
+Resident Evil 3: Nemesis | Resident Evil 3
+Dino Crisis 2
+Medal of Honor
+Syphon Filter
+Metal Gear Solid
+
+[n64]
+Mario Kart 64
+Super Smash Bros.
+007: GoldenEye | GoldenEye 007
+Perfect Dark
+Mario Party 2
+Mario Party 3
+Mario Tennis
+International Superstar Soccer 64
+International Superstar Soccer '98
+WCW/nWo Revenge | WCW-nWo Revenge
+WWF No Mercy
+Diddy Kong Racing
+F-Zero X
+Wave Race 64
+Cruis'n USA
+Cruis'n World
+San Francisco Rush | San Francisco Rush: Extreme Racing
+NBA Hangtime
+Snowboard Kids
+Bomberman 64
+Super Mario 64
+Star Fox 64
+Banjo-Kazooie
+Donkey Kong 64
+The Legend of Zelda: Ocarina of Time
+Kirby 64: The Crystal Shards | Kirby 64
+Mortal Kombat 4
+
+[atari2600]
+Enduro
+River Raid
+Pitfall! | Pitfall
+Keystone Kapers
+Frostbite
+H.E.R.O.
+Seaquest
+Megamania
+Space Invaders
+Pac-Man
+Ms. Pac-Man
+Freeway
+Boxing
+Tennis
+Decathlon | The Activision Decathlon
+Kaboom!
+Montezuma's Revenge
+Jungle Hunt
+Moon Patrol
+Chopper Command
+
+[nes]
+Super Mario Bros.
+Super Mario Bros. 2
+Super Mario Bros. 3
+Contra
+Super C
+Mega Man 2
+Mega Man 3
+Castlevania
+Castlevania III: Dracula's Curse
+Ninja Gaiden
+Punch-Out!! | Mike Tyson's Punch-Out!!
+Excitebike
+Battle City
+Balloon Fight
+Ice Climber
+Double Dragon II: The Revenge | Double Dragon II
+Teenage Mutant Ninja Turtles II: The Arcade Game
+Chip 'n Dale Rescue Rangers
+DuckTales | Disney's DuckTales
+Kirby's Adventure
+Adventure Island | Hudson's Adventure Island
+Bomberman
+Tetris
+Dr. Mario
+Track & Field
+
+[mastersystem]
+Alex Kidd in Miracle World
+Alex Kidd in Shinobi World
+Sonic the Hedgehog
+Sonic the Hedgehog 2
+Sonic Chaos
+Castle of Illusion Starring Mickey Mouse | Castle of Illusion
+Land of Illusion Starring Mickey Mouse | Land of Illusion
+California Games | Jogos de Verao
+Double Dragon
+Shinobi
+Streets of Rage
+Wonder Boy III: The Dragon's Trap
+Psycho Fox
+Monica no Castelo do Dragao
+Turma da Monica em: O Resgate
+Chapolim x Dracula | Chapolim x Dracula: Um Duelo Assustador
+Enduro Racer
+Hang-On
+OutRun
+Ayrton Senna's Super Monaco GP II
+
+[gb gbc]
+Tetris
+Super Mario Land
+Super Mario Land 2: 6 Golden Coins | Super Mario Land 2
+Donkey Kong
+Wario Land: Super Mario Land 3 | Wario Land
+Kirby's Dream Land
+Pokemon Red | Pokemon: Red Version
+Pokemon Blue | Pokemon: Blue Version
+Pokemon Yellow | Pokemon: Yellow Version
+Pokemon Crystal | Pokemon: Crystal Version
+The Legend of Zelda: Link's Awakening DX
+Shantae
+
+[gba]
+Super Mario Advance 2: Super Mario World | Super Mario Advance 2
+Super Mario Advance 4: Super Mario Bros. 3 | Super Mario Advance 4
+Mario Kart: Super Circuit
+Metroid Fusion
+Metroid: Zero Mission
+Castlevania: Aria of Sorrow
+Kirby: Nightmare in Dream Land
+Sonic Advance
+Sonic Advance 2
+Sonic Advance 3
+WarioWare, Inc.: Mega Microgame$! | WarioWare, Inc.
+Astro Boy: Omega Factor
+Street Fighter Alpha 3
+Dragon Ball: Advanced Adventure
+Metal Slug Advance
+Advance Wars
+F-Zero: Maximum Velocity
+
+[dreamcast]
+Crazy Taxi
+Crazy Taxi 2
+Virtua Tennis
+Virtua Tennis 2 | Tennis 2K2
+Marvel vs. Capcom 2 | Marvel vs. Capcom 2: New Age of Heroes
+Capcom vs. SNK 2 | Capcom vs. SNK 2: Mark of the Millennium 2001
+SoulCalibur | Soul Calibur
+Dead or Alive 2
+Power Stone
+Power Stone 2
+Sonic Adventure
+Sonic Adventure 2
+Jet Set Radio | Jet Grind Radio
+Hydro Thunder
+Sega Rally 2 | Sega Rally 2: Sega Rally Championship
+Ikaruga
+Tony Hawk's Pro Skater 2
+
+[psp]
+OutRun 2006: Coast 2 Coast
+Burnout Legends
+Ridge Racer
+Ridge Racer 2
+Tekken: Dark Resurrection
+Street Fighter Alpha 3 MAX
+Dragon Ball Z: Shin Budokai 2 | Dragon Ball Z: Shin Budokai - Another Road
+Metal Slug Anthology
+Mega Man: Maverick Hunter X | Mega Man Maverick Hunter X
+LocoRoco
+Patapon
+Lumines | Lumines: Puzzle Fusion
+Virtua Tennis: World Tour
+FIFA Street 2
+Crazy Taxi: Fare Wars
+WipEout Pure

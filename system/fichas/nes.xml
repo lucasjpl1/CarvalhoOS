@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<gameList>
+	<game>
+		<path>./Concentration Room.nes</path>
+		<name>Concentration Room</name>
+		<desc>Jogo da memória: encontre os pares sozinho, contra a máquina ou contra um amigo.</desc>
+		<image>~/.emulationstation/carvalho/telas/croom.png</image>
+		<players>1-2</players>
+	</game>
+	<game>
+		<path>./Thwaite.nes</path>
+		<name>Thwaite</name>
+		<desc>Proteja a vila dos mísseis com fogos de artifício. Atenção: tem efeitos que piscam.</desc>
+		<image>~/.emulationstation/carvalho/telas/thwaite.png</image>
+	</game>
+</gameList>
