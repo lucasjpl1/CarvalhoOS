@@ -1,6 +1,6 @@
 # UI_RULES.md — Console Retrô Barbearia Carvalho (Raspberry Pi 4)
 
-> **Status:** estas são as regras a alcançar. Telas, navegação e modo quiosque ainda não estão implementados: o menu atual é o EmulationStation com o tema padrão. Direção de arte em [UI_DIRECAO.md](UI_DIRECAO.md).
+> **Status:** estas são as regras a alcançar. As telas de consoles e de jogos existem como [tema do menu](TEMA.md), ainda sem teste no Pi. O [modo quiosque](QUIOSQUE.md) cobre a tela de descanso e parte da seção 6. O menu durante o jogo usa as cores da Barbearia, mas não o layout. Direção de arte em [UI_DIRECAO.md](UI_DIRECAO.md).
 
 ## 1. Identidade Visual e Paleta Retrô/Arcade
 Combinação da estética clássica da Barbearia Carvalho com linguagem visual de fliperama dos anos 80/90.
