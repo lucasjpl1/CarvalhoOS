@@ -7,7 +7,7 @@ set -u
 cd "$(dirname "$0")" || exit 1
 [[ $EUID -eq 0 ]] || { echo "rode com sudo" >&2; exit 1; }
 [[ -x arcade && -x medir ]] || { echo "compile antes: ver README.md" >&2; exit 1; }
-BLENDER="${BLENDER:-../../assets/brand/boot-splash.mp4}"
+BLENDER="${BLENDER:-../../../assets/brand/boot-splash.mp4}"
 PLAYER="${PLAYER:-mpv --no-config --vo=drm --no-audio --no-input-terminal}"
 NOME="${NOME:-${PLAYER%% *}}" # nome do processo que desenha na tela
 command -v "${PLAYER%% *}" >/dev/null || { echo "${PLAYER%% *} não encontrado; defina PLAYER" >&2; exit 1; }

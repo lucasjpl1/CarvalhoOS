@@ -2,7 +2,7 @@
 
 Console retrô personalizado para a sala de espera da Barbearia Carvalho (`barbeariacarvalho.com.br`), com o monograma oficial "C" com folhas de carvalho em PNG transparente.
 
-> **Status:** hoje o repositório contém o boot limpo com vídeo, seu teste simulado, os arquivos da marca e a documentação. Os itens marcados como *planejado* ainda não existem aqui.
+> **Status:** hoje o repositório contém o boot limpo com a abertura arcade, seu teste simulado, os arquivos da marca e a documentação. Os itens marcados como *planejado* ainda não existem aqui.
 
 ## Hardware alvo
 Raspberry Pi 4 (GPU VideoCore VI, OpenGL ES 3.1).
@@ -34,7 +34,8 @@ Na Bookworm, os arquivos de boot ficam em `/boot/firmware/`; em versões anterio
 * `/boot/firmware/config.txt`: `disable_splash=1` (remove a tela arco-íris).
 * `/boot/firmware/cmdline.txt` (linha única): acrescentar `console=tty3 quiet loglevel=3 splash logo.nologo vt.global_cursor_default=0 plymouth.enable=0`. A ordem importa: `quiet` redefine o `loglevel` para 4, então `loglevel=3` vem depois. Preservar os parâmetros existentes, como `root=`: sem eles o Pi não inicia.
 * `~/.hushlogin` para ocultar o texto de login.
-* Vídeo de boot em `.mp4` (H.264, 720p/1080p, 8–15s) com o monograma 3D pré-renderizado.
+* Abertura arcade em C++ (`system/boot/arcade/`), desenhada em tempo real direto na tela, por 10 s. Um complemento do `asplashscreen.service` chama `system/boot/abertura.sh` no lugar do script do RetroPie, sem editar os arquivos dele.
+* Vídeo do monograma 3D em `.mp4` (H.264, 720p/1080p, 8–15s) como reserva: toca se a abertura arcade falhar, ou sempre, com `instalar-boot.sh --video`.
 
 ## Fluxo de versionamento
 * `main`: estável.
