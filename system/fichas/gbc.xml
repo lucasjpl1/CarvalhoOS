@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<gameList>
+	<game>
+		<path>./uCity.gbc</path>
+		<name>µCity</name>
+		<desc>Construa a sua cidade: ruas, bairros, energia e parques, sem estourar o orçamento.</desc>
+		<image>~/.emulationstation/carvalho/telas/ucity.png</image>
+		<players>1</players>
+	</game>
+</gameList>

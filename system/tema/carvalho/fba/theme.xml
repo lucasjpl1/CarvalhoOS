@@ -1,0 +1,21 @@
+<theme>
+	<formatVersion>6</formatVersion>
+	<resolution>1920 1080</resolution>
+	<include>./../theme.xml</include>
+	<view name="system">
+		<image name="logo">
+			<path>./card.svg</path>
+		</image>
+		<image name="contagem" extra="true">
+			<path>./jogos.svg</path>
+		</image>
+	</view>
+	<view name="basic, detailed, video, grid">
+		<text name="titulo" extra="true">
+			<text>Fliperama FBA</text>
+		</text>
+		<image name="contagem" extra="true">
+			<path>./jogos.svg</path>
+		</image>
+	</view>
+</theme>
